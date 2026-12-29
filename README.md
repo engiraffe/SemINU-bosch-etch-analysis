@@ -38,6 +38,8 @@
 | 팀원 C (팀장, @engiraffe) | 총괄, 데이터 분석 |
 | 팀원 D                    | PPT 제작          |
 
+팀원 GitHub: [@engiraffe](https://github.com/engiraffe), [@hayeongKang](https://github.com/hayeongKang), [@heain09220922-code](https://github.com/heain09220922-code), [@jz5zc6trtw-spec](https://github.com/jz5zc6trtw-spec)
+
 ## 폴더
 
 | 폴더                                                | 내용                                  |
