@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BOSCH 계측 전략 시뮬레이터</title>
+<style>
+:root{color-scheme:light;--bg:#f6f7f9;--card:#fff;--text:#191919;--muted:#5f6368;--line:#dcdfe4;--grid:#e8eaee;--accent:#1428A0;--accent-ink:#fff;--s1:#257de0;--s2:#f47230;--ref:#8b929c;--mid:#efefef;--ring:#111;--warn-bg:#fff4dc;--warn-line:#fbb315}
+html[data-theme=dark]{color-scheme:dark;--bg:#111214;--card:#191919;--text:#efefef;--muted:#a8abb0;--line:#35383d;--grid:#2a2c30;--accent:#5b7cfa;--accent-ink:#0b0c0e;--s1:#338ced;--s2:#e76624;--ref:#8b929c;--mid:#383838;--ring:#fff;--warn-bg:#33290f;--warn-line:#fbb315}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+main{max-width:1280px;margin:auto;padding:14px 20px 40px}header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+h1{font-size:25px;line-height:1.3;margin:0 0 4px}h2{font-size:18px;margin:16px 0 8px}h3{font-size:15px;margin:0 0 2px}p{margin:0 0 8px}.muted,small{color:var(--muted);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.controls{display:flex;flex-wrap:wrap;gap:8px 15px;align-items:flex-end;margin:8px 0 12px}.field>span{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+button,select{font:inherit;font-size:14px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:6px 11px;cursor:pointer;min-height:36px}
+button:hover:not(:disabled){border-color:var(--accent)}button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--s2);outline-offset:2px}.row{display:flex;gap:6px;flex-wrap:wrap}input[type=range]{width:110px;accent-color:var(--accent);vertical-align:middle}
+.maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}svg{display:block;width:100%;height:auto}svg text{fill:var(--muted);font-size:11px}
+.maps svg{max-width:280px;margin:auto}.pt{stroke:var(--card);stroke-width:1}.pt.sel{stroke:var(--ring);stroke-width:3}#m0 .pt{cursor:pointer}#m0.locked .pt{cursor:default}.pt:focus-visible{outline:none;stroke:var(--s2);stroke-width:4}
+.scale{display:flex;align-items:center;gap:8px;justify-content:center;font-size:12px;color:var(--muted)}.scale i{width:150px;height:10px;border-radius:3px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{font-weight:600;color:var(--muted);font-size:13px}tr:last-child td{border-bottom:0}tr.main td{font-weight:700}
+.scroll{overflow-x:auto}.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:8px;padding:9px 13px;margin:12px 0 0}.warn[hidden]{display:none}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:4px 0}.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+ul{margin:0;padding-left:20px}#tip{position:fixed;pointer-events:none;background:var(--text);color:var(--bg);font-size:13px;line-height:1.45;padding:6px 9px;border-radius:6px;white-space:pre;opacity:0;z-index:9}
+summary{cursor:pointer;font-size:14px}.big{max-height:300px;overflow:auto}
+@media(max-width:900px){.maps,.two{grid-template-columns:1fr}}@media print{.controls,#theme{display:none}}
+</style></head><body><main>
+<header><div><h1>BOSCH 계측 전략 시뮬레이터</h1><p class="muted">몇 군데만 재고 웨이퍼 전체의 식각 깊이를 얼마나 정확히 추정할 수 있을까? 왼쪽 맵의 점을 눌러 계측 위치를 바꿔 보세요.</p></div><button id="theme">어두운 화면</button></header>
+<div class="controls">
+<div class="field"><span>웨이퍼</span><div class="row"><button id="prev" aria-label="이전 웨이퍼">◀</button><select id="lot" aria-label="Lot"></select><select id="wafer" aria-label="웨이퍼 번호"></select><button id="next" aria-label="다음 웨이퍼">▶</button></div></div>
+<div class="field"><span>계측 위치</span><div class="row" id="presets"></div></div>
+<div class="field"><span>측정값</span><div class="row"><button id="srcA">89점에서 추출</button><button id="srcB">실제 수동 9점</button></div></div>
+<div class="field"><span>가상 계측 잡음 <b id="nv"></b></span><input id="noise" type="range" min="0" max="0.3" step="0.05" value="0" aria-label="가상 계측 잡음 표준편차"></div>
+<div class="field"><span>국부 이상 사례</span><div class="row"><button data-w="2024-08-01_07">Lot 6 · 7번</button><button data-w="2024-07-09_02">Lot 3 · 2번</button></div></div>
+</div>
+<div class="maps">
+<div class="card"><h3>실제 89점 계측</h3><small id="cnt"></small><svg id="m0" viewBox="0 0 300 300"></svg><div class="scale">39<i class="seq"></i>53 µm</div></div>
+<div class="card"><h3>고른 점으로 복원한 결과</h3><small>이 웨이퍼의 Lot을 빼고 학습</small><svg id="m1" viewBox="0 0 300 300"></svg><div class="scale">39<i class="seq"></i>53 µm</div></div>
+<div class="card"><h3>오차 (복원 − 실제)</h3><small>±1 µm를 넘으면 가장 진한 색</small><svg id="m2" viewBox="0 0 300 300"></svg><div class="scale">−1<i id="div"></i>+1 µm</div></div>
+</div>
+<div class="warn" id="warn" role="status" hidden></div>
+<h2 id="wt"></h2><div class="card scroll"><table id="one"></table></div>
+<h2>처음 보는 Lot에서의 성능 <small id="pop"></small></h2>
+<div class="card scroll"><table id="all"></table><p class="muted" style="margin:8px 0 0">평가할 Lot을 통째로 빼고 학습한 결과다. 극단적인 웨이퍼 두 장의 영향을 줄이려고 맵 오차와 NU 오차는 중앙값으로 표시한다.</p></div>
+<div class="two" style="margin-top:14px">
+<div class="card"><h3>Lot별 맵 오차 (µm)</h3><div class="legend"><span><i style="background:var(--s1)"></i>지금 고른 위치</span><span><i style="background:var(--ref)"></i>기존 9점</span></div><svg id="lots" viewBox="0 0 560 250"></svg></div>
+<div class="card"><h3>계측점 수와 맵 오차 (µm)</h3><div class="legend"><span><i style="background:var(--ref)"></i>자동으로 고른 점, 복원 모델</span><span><i style="background:var(--s1)"></i>지금 고른 위치</span></div><svg id="curve" viewBox="0 0 560 250"></svg></div>
+</div>
+<h2>읽을 때 주의할 점</h2><div class="card"><ul>
+<li><b>계측 추정 도구다.</b> 오차가 줄어도 실제 식각 균일도가 좋아지는 것은 아니며, 레시피를 바꿨을 때의 결과는 예측하지 못한다.</li>
+<li><b>NU 오차만으로 배치를 고르면 안 된다.</b> 아무것도 재지 않고 평균맵만 써도 NU 오차가 작다. 웨이퍼마다 모양이 거의 같기 때문이다.</li>
+<li><b>국부 이상은 놓칠 수 있다.</b> 계측점이 그 위치에 없으면 어떤 배치도 찾지 못한다.</li>
+<li><b>검증 범위는 같은 장비와 같은 레시피의 10개 Lot이다.</b> 다른 장비나 제품에는 다시 검증해야 한다.</li>
+<li>측정값이 예상보다 3 µm 넘게 다르면 국부 이상으로 본다. 이 기준은 이 자료의 이상 두 건을 본 뒤 정했으므로 새 자료에서 확인해야 한다.</li>
+<li>직접 누른 배치는 이 88장을 보면서 고른 것이므로 표의 성능이 실제보다 좋게 나올 수 있다.</li>
+<li>95 mm 위치를 실제 장비로 잴 수 있는지는 확인되지 않았다. 89점도 연속적인 참값이 아닌 고밀도 기준 계측이다.</li>
+</ul></div>
+<details class="card" style="margin-top:14px"><summary>이 웨이퍼의 89점 값을 표로 보기</summary><div class="big"><table id="raw"></table></div></details>
+<p class="muted" id="self" style="margin-top:14px"></p>
+</main><div id="tip"></div>
+<script>
+"use strict";
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),N=D.xy.length,W=D.Y.length,LOTS=[...new Set(D.lot)].sort((a,b)=>a-b);
+/*CORE*/// 색
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),SEQ=["#cce3fd","#9dc8f7","#6aabf1","#338ced","#2370cd","#1757ac","#0e3d7e"];
+const mix=(st,t)=>{t=Math.max(0,Math.min(1,t))*(st.length-1);const i=Math.min(st.length-2,Math.floor(t)),a=hex(st[i]),b=hex(st[i+1]);return`rgb(${a.map((v,k)=>Math.round(v+(b[k]-v)*(t-i)))})`};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim(),DIV=()=>["#1757ac","#519ced",css("--mid"),"#eb6263","#b3262a"];
+// SVG
+const el=(s,n,a,t)=>{const e=document.createElementNS("http://www.w3.org/2000/svg",n);for(const k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;s.append(e);return e};
+const f=(v,n=3)=>v.toFixed(n).replace("-","−"),pos=p=>`(${D.xy[p].join(", ")}) mm`.replace(/-/g,"−");
+let S={w:D.keys.indexOf("2024-08-07_01"),sel:new Set(D.layouts["기존 9점"]),noise:0,hand:false};
+const base=run(D.layouts["기존 9점"],0,false);
+["m0","m1","m2"].forEach((id,k)=>{const s=$(id);el(s,"circle",{cx:150,cy:150,r:145,fill:"none",stroke:"var(--line)","stroke-width":1.5});
+ D.xy.forEach(([x,y],p)=>{const c=el(s,"circle",{cx:150+x*1.36,cy:150-y*1.36,r:10.5,class:"pt","data-p":p});if(k===0){c.setAttribute("tabindex",0);c.setAttribute("role","button")}})});
+function toggle(p){if(S.hand)return;S.sel.has(p)?S.sel.delete(p):S.sel.add(p);draw()}
+$("m0").addEventListener("click",e=>{const p=e.target.dataset.p;if(p!==undefined)toggle(+p)});
+$("m0").addEventListener("keydown",e=>{const p=e.target.dataset.p;if(p!==undefined&&(e.key===" "||e.key==="Enter")){e.preventDefault();toggle(+p)}});
+const tip=$("tip");document.addEventListener("pointermove",e=>{const t=e.target.closest&&e.target.closest("[data-tip]");if(!t){tip.style.opacity=0;return}tip.textContent=t.dataset.tip;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8)+"px";tip.style.top=Math.min(e.clientY+14,innerHeight-tip.offsetHeight-8)+"px"});
+for(const k in D.layouts){const b=document.createElement("button");b.textContent=k;b.dataset.k=k;b.onclick=()=>{S.sel=new Set(D.layouts[k]);if(k!=="기존 9점")S.hand=false;draw()};$("presets").append(b)}
+{const b=document.createElement("button");b.textContent="모두 지우기";b.onclick=()=>{S.sel.clear();S.hand=false;draw()};$("presets").append(b)}
+LOTS.forEach(L=>$("lot").add(new Option("Lot "+L,L)));
+const inLot=L=>[...Array(W).keys()].filter(i=>D.lot[i]===L).sort((a,b)=>D.no[a]-D.no[b]),ORDER=LOTS.flatMap(inLot);
+$("lot").onchange=e=>{S.w=inLot(+e.target.value)[0];draw()};$("wafer").onchange=e=>{S.w=+e.target.value;draw()};
+const step=d=>{S.w=ORDER[(ORDER.indexOf(S.w)+d+W)%W];draw()};$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
+$("srcA").onclick=()=>{S.hand=false;draw()};$("srcB").onclick=()=>{S.hand=true;S.noise=0;S.sel=new Set(D.hand.idx);if(!D.hand.z[S.w])S.w=ORDER.find(i=>D.hand.z[i]);draw()};
+$("noise").oninput=e=>{S.noise=+e.target.value;draw()};document.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{S.w=D.keys.indexOf(b.dataset.w);if(S.hand&&!D.hand.z[S.w])S.hand=false;draw()});
+$("theme").onclick=()=>{const d=document.documentElement.dataset.theme!=="dark";document.documentElement.dataset.theme=d?"dark":"light";$("theme").textContent=d?"밝은 화면":"어두운 화면";draw()};
+const same=a=>a.length===S.sel.size&&a.every(p=>S.sel.has(p));
+function axes(s,x0,x1,y,ticks,xs,xl){for(const t of ticks){el(s,"line",{x1:x0,x2:x1,y1:y(t),y2:y(t),stroke:"var(--grid)"});el(s,"text",{x:x0-6,y:y(t)+4,"text-anchor":"end"},t.toFixed(1))}for(const[v,x]of xs)el(s,"text",{x,y:y(0)+17,"text-anchor":"middle"},v);el(s,"text",{x:(x0+x1)/2,y:y(0)+36,"text-anchor":"middle"},xl)}
+function draw(){
+ const idx=S.hand?D.hand.idx:[...S.sel].sort((a,b)=>a-b),r=run(idx,S.noise,S.hand),missing=!r.out[S.w];
+ const L=D.lot[S.w],y=D.Y[S.w],o=missing?null:r.out[S.w];
+ $("lot").value=L;$("wafer").replaceChildren(...inLot(L).map(i=>new Option(D.no[i]+"번",i)));$("wafer").value=S.w;
+ $("presets").querySelectorAll("[data-k]").forEach(b=>b.setAttribute("aria-pressed",same(D.layouts[b.dataset.k])));
+ $("srcA").setAttribute("aria-pressed",!S.hand);$("srcB").setAttribute("aria-pressed",S.hand);$("noise").disabled=S.hand;$("noise").value=S.noise;$("nv").textContent=S.hand?"(실측 사용)":f(S.noise,2)+" µm";
+ $("m0").classList.toggle("locked",S.hand);$("cnt").textContent=S.hand?"수동 9점은 위치를 바꿀 수 없음":`굵은 테두리가 계측점 · ${idx.length}개 선택`;
+ const dv=DIV();$("div").style.background=`linear-gradient(90deg,${dv})`;document.querySelectorAll(".seq").forEach(e=>e.style.background=`linear-gradient(90deg,${SEQ})`);
+ const set=new Set(idx),err=o?o.rec.map((v,p)=>v-y[p]):null;
+ ["m0","m1","m2"].forEach((id,k)=>$(id).querySelectorAll(".pt").forEach(c=>{const p=+c.dataset.p,e=err?err[p]:0,v=k===0?y[p]:o?o.rec[p]:null;
+  c.setAttribute("fill",v===null?"var(--grid)":k<2?mix(SEQ,(v-39)/14):mix(dv,(e+1)/2));c.classList.toggle("sel",set.has(p));
+  c.dataset.tip=`${pos(p)}${set.has(p)?" · 계측점":""}\n실제 ${f(y[p],2)} µm`+(o?`\n복원 ${f(o.rec[p],2)} µm\n오차 ${f(e,2)} µm`:"");
+  if(k===0){c.setAttribute("aria-pressed",set.has(p));c.setAttribute("aria-label",`${pos(p)} 깊이 ${f(y[p],2)} µm`)}}));
+ const w=$("warn");w.hidden=true;
+ if(missing){w.hidden=false;w.textContent="ⓘ 이 웨이퍼에는 수동 9점 계측이 없습니다. 다른 웨이퍼를 고르거나 ‘89점에서 추출’을 사용하세요."}
+ else{const bad=err.map((e,p)=>[Math.abs(e),p]).filter(a=>a[0]>3).sort((a,b)=>b[0]-a[0]);if(bad.length){w.hidden=false;w.textContent=`⚠ 이 배치는 국부 이상을 놓쳤습니다. ${pos(bad[0][1])}의 실제 깊이는 ${f(y[bad[0][1]],1)} µm인데 복원값은 ${f(o.rec[bad[0][1]],1)} µm입니다. 맵에서 그 점을 눌러 계측 위치에 넣어 보세요.`}
+  else if(o.off.length){w.hidden=false;w.textContent=`✓ 국부 이상을 찾았습니다. ${o.off.map(q=>`${pos(q.p)}의 측정값이 다른 계측점으로 예상한 값보다 ${f(Math.abs(q.e),1)} µm ${q.e<0?"낮습니다":"높습니다"}`).join(", ")}. 그 점에만 반영하고 나머지 위치의 복원에서는 뺐습니다.`}}
+ $("wt").textContent=`Lot ${L} · ${D.no[S.w]}번 웨이퍼 결과`;
+ const row=(c,a)=>`<tr class="${c}">${a.map(v=>`<td>${v}</td>`).join("")}</tr>`,ym=mean(y),yn=nu(y),pair=(m,n)=>[f(m,2),f(m-ym,2),f(n,2),f(n-yn,2)];
+ $("one").innerHTML="<tr><th>방법</th><th>평균 깊이 (µm)</th><th>오차</th><th>비균일도 NU (%)</th><th>오차 (%p)</th><th>맵 오차 RMSE (µm)</th></tr>"+row("",["89점 전체 (기준)",f(ym,2),"–",f(yn,2),"–","–"])+(o?(idx.length?row("",["고른 점만으로 계산",...pair(mean(o.z),nu(o.z)),"–"]):"")+row("main",["복원 모델",...pair(mean(o.rec),nu(o.rec)),f(rmse(o.rec,y))]):"");
+ $("pop").textContent=`· ${r.use.length}장, 10개 Lot 중 ${new Set(r.use.map(i=>D.lot[i])).size}개`;
+ const A=["map","shift","rec"].map(k=>score(r,k)),dm=mean(r.use.map(i=>idx.length?Math.abs(mean(r.out[i].z)-mean(D.Y[i])):0)),dn=median(r.use.map(i=>idx.length?Math.abs(nu(r.out[i].z)-nu(D.Y[i])):0)),q=(n,s,c="")=>row(c,[n,f(s.med),f(s.mean),f(s.nu)]);
+ $("all").innerHTML="<tr><th>방법</th><th>맵 오차 중앙값 (µm)</th><th>평균 깊이 오차 (µm)</th><th>NU 오차 중앙값 (%p)</th></tr>"+(idx.length?row("",["고른 점만으로 계산","–",f(dm),f(dn)]):"")+q("재지 않고 학습 평균맵만 사용",A[0])+q("평균맵을 측정값에 맞춰 위아래로 이동",A[1])+q("복원 모델",A[2],"main");
+ // Lot별
+ const by=(R,s,l)=>{const v=R.use.map((i,k)=>[D.lot[i],s.w[k]]).filter(a=>a[0]===l).map(a=>a[1]);return v.length?median(v):null},bs=score(base,"rec"),cur=LOTS.map(l=>by(r,A[2],l)),old=LOTS.map(l=>by(base,bs,l));
+ let s=$("lots");s.replaceChildren();let top=Math.max(.2,...cur,...old)*1.1,st=top>.45?.2:.1,Y=v=>200-v/top*185,X=i=>62+i*52,tk=[];for(let t=0;t<=top;t+=st)tk.push(t);axes(s,40,548,Y,tk,LOTS.map((l,i)=>[l,X(i)]),"Lot 번호");
+ LOTS.forEach((l,i)=>{const t=`Lot ${l}\n지금 고른 위치 ${cur[i]===null?"자료 없음":f(cur[i])+" µm"}\n기존 9점 ${f(old[i])} µm`;if(cur[i]!==null)el(s,"line",{x1:X(i),x2:X(i),y1:Y(old[i]),y2:Y(cur[i]),stroke:"var(--line)","stroke-width":2});el(s,"circle",{cx:X(i),cy:Y(old[i]),r:6,fill:"var(--ref)",stroke:"var(--card)","stroke-width":2});if(cur[i]!==null)el(s,"circle",{cx:X(i),cy:Y(cur[i]),r:6,fill:"var(--s1)",stroke:"var(--card)","stroke-width":2});el(s,"rect",{x:X(i)-24,y:10,width:48,height:195,fill:"transparent","data-tip":t})});
+ // 점 수 곡선
+ s=$("curve");s.replaceChildren();const k=idx.length,kx=Math.max(20,k);top=Math.max(.2,A[2].med,...D.curve.map(c=>c[3]))*1.1;st=top>.45?.2:.1;const X2=v=>48+v/kx*490;tk=[];for(let t=0;t<=top;t+=st)tk.push(t);axes(s,40,548,Y,tk,[0,.25,.5,.75,1].map(v=>[Math.round(v*kx),X2(Math.round(v*kx))]),"계측점 수");
+ el(s,"polyline",{points:D.curve.map(c=>X2(c[0])+","+Y(c[3])).join(" "),fill:"none",stroke:"var(--ref)","stroke-width":2});
+ D.curve.forEach(c=>el(s,"circle",{cx:X2(c[0]),cy:Y(c[3]),r:9,fill:"transparent","data-tip":`자동 선택 ${c[0]}점\n맵 오차 ${f(c[3])} µm`}));
+ el(s,"circle",{cx:X2(k),cy:Y(A[2].med),r:7,fill:"var(--s1)",stroke:"var(--card)","stroke-width":2,"data-tip":`지금 고른 ${k}점\n맵 오차 ${f(A[2].med)} µm`});
+ $("raw").innerHTML="<tr><th>위치</th><th>실제 (µm)</th><th>복원 (µm)</th><th>오차 (µm)</th><th>계측점</th></tr>"+D.xy.map((_,p)=>row("",[pos(p),f(y[p]),o?f(o.rec[p]):"–",o?f(err[p]):"–",set.has(p)?"●":""])).join("");
+}
+// Python 기준값과 대조
+let worst=0,num=0;for(const c of D.check){const r=run(c.idx,c.noise,c.hand);for(const k of["rec","shift"]){const s=score(r,k);[s.rmse,s.mean,s.nu,s.med].forEach((v,i)=>{worst=Math.max(worst,Math.abs(v-c[k][i]));num++})}}
+window.SIM={worst,num,run,score,state:S};
+$("self").textContent=worst<1e-6?`계산 확인: 이 화면의 계산이 Python 검증 결과 ${num}개와 일치합니다.`:`⚠ 계산 불일치: Python 검증 결과와 최대 ${worst.toPrecision(3)} 차이가 있습니다. 이 화면의 수치를 사용하지 마세요.`;
+draw();
+</script></body></html>

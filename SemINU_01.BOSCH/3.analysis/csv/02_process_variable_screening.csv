@@ -1,0 +1,43 @@
+﻿변수,역할,의미,단계,평균,웨이퍼간_SD,신호비,Lot내_증가,Lot내_감소,깊이_부분r,깊이_p,NU_부분r,NU_p,S1_처음,재현성,S1,S2,근거,묶음,선정
+Gas5Flow__SF6H,입력,SF6 유량,SF6H,599.9909,0.0023,1.5806,5,5,0.2054,0.9206,-0.0698,1.0,False,0.1396,False,False,,,False
+Gas5Flow__SF6L,입력,SF6 유량,SF6L,599.9986,0.0003,1.6829,5,5,0.1631,0.9932,0.0435,1.0,False,0.7073,False,False,,,False
+Gas4Flow__DEP,입력,C4F8 유량,DEP,299.99,0.0025,5.1222,2,8,-0.1454,0.9986,-0.0367,1.0,True,0.8672,False,False,,,False
+Pressure__DEP,입력,챔버 압력,DEP,0.0476,0.0001,2.0837,8,2,-0.0862,1.0,-0.0321,1.0,False,0.7342,False,False,,,False
+Pressure__SF6H,입력,챔버 압력,SF6H,0.0422,0.0001,2.1078,7,3,0.4047,0.02,-0.1752,0.9928,False,0.6356,False,True,깊이,,False
+Pressure__SF6L,입력,챔버 압력,SF6L,0.04,0.0,0.6835,6,4,-0.2378,0.756,-0.0326,1.0,False,0.2257,False,False,,,False
+SourceRFLoadPower__DEP,입력,Source RF 전력,DEP,2791.5138,0.3323,1.2356,3,7,0.2265,0.8296,0.0618,1.0,False,0.11,False,False,,,False
+SourceRFLoadPower__SF6H,입력,Source RF 전력,SF6H,2791.3814,0.2411,0.9744,1,9,0.1545,0.9968,-0.025,1.0,False,-0.0835,False,True,드리프트,,False
+SourceRFLoadPower__SF6L,입력,Source RF 전력,SF6L,2791.441,0.1987,1.8926,0,10,0.2518,0.6565,0.2405,0.7874,False,0.7107,False,True,드리프트,,False
+PlatenRFLoadPower__DEP,입력,Platen RF 전력,DEP,39.5055,0.036,1.4659,5,5,-0.0359,1.0,-0.0081,1.0,False,0.014,False,False,,,False
+PlatenRFLoadPower__SF6H,입력,Platen RF 전력,SF6H,79.1364,0.0417,1.9148,2,8,0.1507,0.998,0.1724,0.9944,False,0.6117,False,False,,,False
+PlatenRFLoadPower__SF6L,입력,Platen RF 전력,SF6L,29.0754,0.0421,3.6221,4,6,0.2655,0.5519,-0.0341,1.0,True,0.8231,False,False,,,False
+moriInnerCurrent__DEP,입력,코일 전류,DEP,9.9994,0.0009,1.3061,6,4,0.067,1.0,-0.3127,0.3039,False,0.4406,False,False,,,False
+moriInnerCurrent__SF6H,입력,코일 전류,SF6H,9.9993,0.001,1.3075,9,1,0.0139,1.0,-0.1334,1.0,False,0.5503,False,True,드리프트,,False
+moriInnerCurrent__SF6L,입력,코일 전류,SF6L,9.9994,0.0006,1.757,9,1,0.1091,1.0,-0.4304,0.0228,False,0.8061,False,True,"NU, 드리프트",,False
+HeliumBPPressure__SF6L,입력,He 후면 압력,SF6L,14.9872,0.0001,2.2596,5,5,-0.0928,1.0,-0.1961,0.964,False,0.8143,False,False,,,False
+Heater2Temp__SF6L,입력,히터 2 온도,SF6L,54.6845,0.3201,15.7007,2,8,0.3212,0.2036,0.319,0.2675,True,0.9485,True,False,,,False
+Heater3Temp__SF6L,입력,히터 3 온도,SF6L,10.1712,0.0271,8.5694,7,3,-0.1474,0.9984,-0.1564,0.9992,True,0.986,True,False,,,False
+Heater4Temp__SF6L,입력,히터 4 온도,SF6L,59.7253,0.3182,45.2549,7,3,0.4455,0.0064,0.5438,0.0022,True,0.9349,True,True,"깊이, NU",3.0,True
+PlatenRFTuningCapacitor__DEP,응답,Platen 튜닝 커패시터,DEP,30.9124,0.0397,1.2869,9,1,-0.6366,0.0002,-0.3903,0.0594,False,0.9708,True,True,"깊이, 드리프트",7.0,True
+PlatenRFTuningCapacitor__SF6H,응답,Platen 튜닝 커패시터,SF6H,28.8911,0.0682,2.4145,9,1,-0.5108,0.0012,-0.355,0.13,False,0.9205,True,True,"깊이, 드리프트",4.0,True
+PlatenRFTuningCapacitor__SF6L,응답,Platen 튜닝 커패시터,SF6L,26.6281,0.1726,4.3156,10,0,-0.4888,0.0016,-0.3597,0.1172,True,0.9952,True,True,"깊이, 드리프트",4.0,False
+PlatenRFLoadCapacitor__DEP,응답,Platen 로드 커패시터,DEP,87.2505,0.5477,0.9987,3,7,0.7433,0.0002,0.13,1.0,False,0.9709,True,True,깊이,1.0,True
+PlatenRFLoadCapacitor__SF6H,응답,Platen 로드 커패시터,SF6H,90.2477,0.4564,0.8478,2,8,0.5996,0.0002,0.1322,1.0,False,0.3161,False,True,깊이,,False
+PlatenRFLoadCapacitor__SF6L,응답,Platen 로드 커패시터,SF6L,88.2361,0.5133,0.7069,2,8,0.7512,0.0002,0.1564,0.9992,False,0.9516,True,True,깊이,2.0,True
+PlatenRFPeakToPeak__DEP,응답,Platen RF 전압(P2P),DEP,663.5811,5.0605,2.4699,10,0,-0.215,0.8836,-0.4552,0.012,False,0.8371,False,True,"NU, 드리프트",,False
+PlatenRFPeakToPeak__SF6H,응답,Platen RF 전압(P2P),SF6H,803.3463,2.5419,1.2463,9,1,-0.0552,1.0,-0.02,1.0,False,0.1268,False,True,드리프트,,False
+PlatenRFPeakToPeak__SF6L,응답,Platen RF 전압(P2P),SF6L,409.2411,3.0872,2.0945,10,0,0.3399,0.1374,0.1183,1.0,False,0.7791,False,True,드리프트,,False
+PlatenRFReflectedPower__DEP,응답,Platen 반사전력,DEP,1.8163,0.101,0.8545,7,2,-0.5492,0.0004,-0.1235,1.0,False,0.5063,False,True,깊이,,False
+PlatenRFReflectedPower__SF6H,응답,Platen 반사전력,SF6H,1.4508,0.136,0.9337,8,2,-0.3855,0.0378,-0.0329,1.0,False,-0.2395,False,True,깊이,,False
+PlatenRFReflectedPower__SF6L,응답,Platen 반사전력,SF6L,1.679,0.0969,1.2837,9,1,-0.5228,0.0008,-0.0434,1.0,False,0.704,False,True,"깊이, 드리프트",,False
+SourceRFPeakToPeak__DEP,응답,Source RF 전압(P2P),DEP,3154.7539,4.7114,5.7864,0,10,-0.1179,1.0,-0.1689,0.9956,True,0.9874,True,True,드리프트,9.0,False
+SourceRFPeakToPeak__SF6H,응답,Source RF 전압(P2P),SF6H,3302.8766,5.0989,5.6863,2,8,-0.1162,1.0,-0.0773,1.0,True,0.9093,True,False,,,False
+SourceRFPeakToPeak__SF6L,응답,Source RF 전압(P2P),SF6L,3341.2824,6.2656,4.7091,0,10,-0.1697,0.9908,-0.0495,1.0,True,0.9914,True,True,드리프트,9.0,True
+SourceRFReflectedPower__DEP,응답,Source 반사전력,DEP,399.0327,3.8626,4.9815,10,0,-0.3212,0.2038,0.2942,0.4125,True,0.9916,True,True,드리프트,8.0,False
+SourceRFReflectedPower__SF6H,응답,Source 반사전력,SF6H,27.8872,1.2894,4.2873,2,8,-0.2739,0.4895,0.2346,0.8178,True,0.9851,True,False,,,False
+SourceRFReflectedPower__SF6L,응답,Source 반사전력,SF6L,44.8677,2.2256,7.1408,9,1,-0.3767,0.0482,0.2787,0.5315,True,0.9984,True,True,"깊이, 드리프트",8.0,True
+ForeLinePressure__DEP,응답,배기 라인 압력,DEP,82.436,0.5555,7.0307,0,10,0.1614,0.9944,-0.1774,0.9912,True,0.9715,True,True,드리프트,10.0,True
+ForeLinePressure__SF6H,응답,배기 라인 압력,SF6H,155.1859,0.6127,9.0975,0,10,-0.2886,0.3839,0.2198,0.891,True,0.9277,True,True,드리프트,5.0,True
+ForeLinePressure__SF6L,응답,배기 라인 압력,SF6L,149.3742,0.7835,12.7717,0,10,-0.5385,0.0004,0.2601,0.6617,True,0.9914,True,True,"깊이, 드리프트",6.0,True
+HeliumBPFlow__SF6L,응답,He 후면 유량,SF6L,1.4054,0.1108,51.1699,2,8,-0.0573,1.0,0.1015,1.0,True,0.9999,True,False,,,False
+rf_start_s,시간,RF 시작 시각,-,32.8667,9.1399,inf,5,4,-0.0007,1.0,0.2389,0.7966,True,,False,False,,,False

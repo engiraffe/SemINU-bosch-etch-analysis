@@ -1,0 +1,80 @@
+/* 색: 삼성 블루 #1428A0, 검정, 흰색이 주력이다. 색을 바꾸려면 아래 변수를 고친다.
+   --key 강조  --ink 본문  --sub 보조  --mute 이름표  --line 선  --card 카드  --tint 옅은 파랑
+   --warn 얕아진 21장(데이터 구분용)  --film 보쉬 공정의 보호막(대본의 "보라색") */
+:root{--key:#1428a0;--ink:#000;--sub:#3b3f4a;--mute:#5b6070;--line:#d9dce5;--card:#f3f4f7;--tint:#a9b3de;--warn:#c83c08;--film:#7a3fd0}
+[data-tone=blue],[data-tone=black],.ho,.inv{--key:#fff;--ink:#fff;--sub:#e1e5fb;--mute:#cdd4f7;--line:#ffffff4d}
+[data-tone=black]{--sub:#d3d5da;--mute:#a4a7b0;--line:#ffffff33}
+*{box-sizing:border-box;margin:0}body{background:#000;color:#000;font-family:Pretendard,"Malgun Gothic",sans-serif;overflow:hidden;word-break:keep-all;-webkit-font-smoothing:antialiased}
+/* 1rem = 화면 너비 1280 기준 10px */
+#stage{position:absolute;left:50%;top:0;transform:translateX(-50%);width:128rem;height:72rem;overflow:hidden;background:#fff;color:var(--ink);opacity:0;transition:opacity .5s,background-color .2s}body.rdy #stage{opacity:1}
+#stage[data-tone=blue]{background:#1428a0}#stage[data-tone=black]{background:#000}
+#stage>*{position:absolute;inset:0}.ho,.inv,section{color:var(--ink)}
+/* 이전·다음 장면이 겹쳐 사라지는 동안에도 각 장면은 자기 색을 지킨다 */
+section{--key:#1428a0;--ink:#000;--sub:#3b3f4a;--mute:#5b6070;--line:#d9dce5}section.t-blue{--key:#fff;--ink:#fff;--sub:#e1e5fb;--mute:#cdd4f7;--line:#ffffff4d}section.t-black{--key:#fff;--ink:#fff;--sub:#d3d5da;--mute:#a4a7b0;--line:#ffffff33}
+#hd,#fly,#dots,#pg{pointer-events:none}#hd>*{position:absolute;transition:color .2s}.logo{left:6.4rem;top:3.1rem;font-size:2.1rem;font-weight:700;letter-spacing:-.02em}.logo b,.c{color:var(--key)}.logo i{font-style:normal;font-weight:400;font-size:1.5rem;letter-spacing:0;color:var(--mute);margin-left:2rem}
+.part{right:12.2rem;top:3.4rem;font-size:1.5rem;font-weight:500;color:var(--mute);white-space:pre}
+/* INU 워터마크: 오른쪽 위 휘장, 오른쪽 아래 영문 로고타입. 크기는 width, 진하기는 opacity로 고친다 */
+
+#stage>#pg{top:auto;bottom:0;height:.3rem;width:0;background:var(--key);transition:width .9s cubic-bezier(.3,.8,.2,1),background-color .2s}
+/* 흰 바탕에서 앞뒤 글자가 겹쳐 보이지 않게, 이전 장면을 먼저 빨리 지운다 */
+section{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .18s,visibility 0s .18s}section.on{opacity:1;visibility:visible;transition:opacity .4s .12s}
+section>*,.a{position:absolute}.k{left:6.4rem;top:9.1rem;font-size:1.7rem;font-weight:700;color:var(--key);white-space:pre}
+h1{left:6.4rem;top:12.5rem;font-size:4.6rem;line-height:1.45;white-space:nowrap;font-weight:700;letter-spacing:-.025em}h1 i{display:inline-block;font-style:normal}
+.src{left:6.4rem;top:66.8rem;font-size:1.4rem;color:var(--mute);white-space:pre-wrap}.no{right:6.4rem;top:66.8rem;font-size:1.4rem;font-weight:600;color:var(--mute)}.dt .src,.dt .no{font-size:1.6rem}
+.a{inset:0}.a>*{position:absolute}.end{left:6.4rem;font-size:2.55rem;font-weight:700;white-space:pre}
+/* data-s 단계부터 보이고 data-o 단계부터 사라진다 */
+[data-s]{opacity:0;transform:translateY(1.6rem);transition:opacity .5s var(--d,0s),transform .7s var(--d,0s) cubic-bezier(.16,.84,.24,1),filter .5s}[data-s].v{opacity:1;transform:none}[data-s].x{opacity:0;transform:translateY(-1rem);transition-delay:0s}
+.dim{opacity:.42!important}.l[data-s]{transform:translateX(-2.4rem)}.r[data-s]{transform:translateX(2.4rem)}.z[data-s]{transform:scale(.94)}.l.v,.r.v,.z.v{transform:none!important}
+h1[data-s]{opacity:1;transform:none}h1 i{opacity:0;transform:translateY(.4em);filter:blur(.4rem);transition:opacity .45s calc(var(--i)*.02s + var(--td,.12s)),transform .7s calc(var(--i)*.02s + var(--td,.12s)) cubic-bezier(.16,.84,.24,1),filter .5s calc(var(--i)*.02s + var(--td,.12s))}h1.v i{opacity:1;transform:none;filter:none}h1.x i{opacity:0;filter:blur(.4rem);transition:opacity .3s,filter .3s}
+/* 검정 장면의 제목 강조는 삼성 블루 면으로 한다 */
+.t-black h1 .c{padding:.02em .16em .06em;margin:0 -.04em;border-radius:.2em;background:linear-gradient(#1428a0,#1428a0) no-repeat 0 0/0 100%;transition:background-size .7s .45s cubic-bezier(.3,.8,.2,1)}.t-black h1 .c:first-child{margin-left:-.16em}.t-black h1.v .c{background-size:100% 100%}.t-black h1.x .c{background-size:0 100%;transition:background-size .3s}
+.now,.now *,.now *:before,.now *:after{transition-duration:0s!important;transition-delay:0s!important}
+svg{left:0;top:0;width:100%;height:100%;overflow:visible}svg [data-s]{transform:none}
+path.dr{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:1!important;transition:stroke-dashoffset var(--t,.6s) var(--d,0s) cubic-bezier(.45,0,.3,1),filter .5s}path.dr.v{stroke-dashoffset:0}path.dr:not(.v){stroke-linecap:butt}
+.pn{background:var(--card);border-radius:2rem}.pn.bd{border:2px solid}.pn.co2{border:2px solid var(--warn)}.ho{background:#1428a0;border-radius:2rem}
+.ar{width:2.6rem;height:2.6rem;background:var(--key);clip-path:polygon(22% 8%,38% 8%,80% 50%,38% 92%,22% 92%,64% 50%)}.ar.dn{rotate:90deg}
+.hl{height:1px;background:var(--line);transform-origin:left}.hl[data-s]{opacity:1;transform:scaleX(0);transition:transform .8s var(--d,0s) cubic-bezier(.3,.8,.2,1)}.hl.v{transform:none}.hl.x{opacity:0!important}.hl.t{height:2px;background:var(--ink)}
+.th{font-size:2rem;font-weight:700;color:var(--mute);white-space:nowrap}.cell{font-size:2.05rem;line-height:1.24;color:var(--sub);white-space:nowrap}.w{font-size:2.25rem;font-weight:700;color:var(--ink)}.cell.c{color:var(--key);font-weight:700}
+.big{font-size:3rem;font-weight:700;white-space:nowrap}.co,.cell.co{color:var(--warn)}.ct{text-align:center}.rt{text-align:right}
+.f{position:absolute;overflow:hidden}.f.bl{background:#1428a0}.f.cy{background:#1428a0}.f.tx{overflow:visible;font-weight:700;color:#1428a0;line-height:1}
+#dots,.cv{width:100%;height:100%;pointer-events:none}
+/* 1 표지 */
+.orb{left:3.3rem;top:2.7rem;width:64rem;height:64rem;animation:orb 90s linear infinite}@keyframes orb{to{transform:rotate(1turn)}}
+/* 2 AI와 메모리 */
+.bub{font-size:1.9rem;font-weight:600;background:#fff;border-radius:2.3rem;display:flex;align-items:center;justify-content:center}.bub.q{background:#1428a0;color:#fff}
+.cp.v{animation:cp 3.1s ease-in-out infinite}@keyframes cp{0%,100%{opacity:.18}40%{opacity:1}}
+.bx7{width:26.5rem;height:10.8rem;text-align:center;padding-top:2.2rem}.bx7 b{display:block;font-size:2.3rem;white-space:nowrap}.bx7 span{font-size:1.85rem;color:var(--sub)}
+/* 3 제품 사진 (원본을 자르거나 덧그리지 않는다) */
+.ph{background:var(--card);border-radius:2rem;padding:1.2rem;display:flex;align-items:center;justify-content:center}.ph img{max-width:100%;max-height:100%;display:block}
+/* 4 V-NAND */
+.gw{opacity:1!important;transform:scaleY(0)!important;transform-origin:top;transition:transform 1.5s var(--d,0s) cubic-bezier(.45,0,.3,1)!important}.gw.v{transform:none!important}.now .gw{transition:none!important}
+.shaft,.hole{background:#000}
+/* 7 직무소개 */
+#ring{perspective:150rem;inset:0;opacity:1!important;transform:none!important}#ring.v.x{transition:none}.doc{position:absolute;left:54.4rem;top:22.8rem;width:19.2rem;height:27.1rem;background:#fff;border-radius:.6rem;box-shadow:0 0 0 1px #d9dce5,0 1.4rem 3.4rem #1428a026}.doc img{will-change:transform;width:100%;height:100%;border-radius:.6rem;display:block}.doc u{position:absolute;inset:0;border-radius:.6rem;background:#fff;opacity:0;will-change:opacity}.doc span{position:absolute;left:50%;top:calc(100% + 1.2rem);transform:translateX(-50%);white-space:nowrap;font-size:1.5rem;font-weight:600;color:#fff;background:#000;border-radius:2rem;padding:.4rem 1.4rem}
+.jd{color:#000;padding:1.4rem 1.3rem;font-size:.7rem;line-height:1.5}.jd small{font-size:.66rem;color:#1428a0;font-weight:700}.jd h3{font-size:1.5rem;margin:.1rem 0 .3rem}.jd p{color:#3b3f4a}.jd h4{font-size:.84rem;margin:.6rem 0 .1rem;color:#1428a0}.jd li{list-style:none;color:#3b3f4a;font-size:.62rem;line-height:1.45}
+.row{font-size:2.2rem;font-weight:700;white-space:nowrap}.row em{position:absolute;left:25.2rem;font-style:normal;font-weight:400;font-size:2.05rem;color:var(--sub)}.row.inv em{color:#fff}.row.pn{border-radius:1.4rem}
+.fill{transform:scaleX(0)!important;transform-origin:left;opacity:1!important;background:#1428a0;border-radius:1.4rem;transition:transform .8s var(--d,0s) cubic-bezier(.3,.8,.2,1)}.fill.v{transform:none!important}
+/* 8, 16 인물 사진 */
+.photo{inset:0;background-size:cover;filter:saturate(.55) contrast(1.08);-webkit-mask-image:linear-gradient(90deg,transparent 58%,#000 76%);mask-image:linear-gradient(90deg,transparent 58%,#000 76%);animation:kb 32s ease-in-out infinite alternate;transform-origin:88% 38%}@keyframes kb{to{transform:scale(1.07)}}
+.glint{left:108.5rem;top:19rem;width:14.5rem;height:13rem;background:radial-gradient(closest-side,#8fa0ff99,#1428a066 55%,transparent);mix-blend-mode:screen;animation:gt 3.6s ease-in-out infinite alternate}@keyframes gt{from{opacity:.15}to{opacity:.7}}
+.band{left:5rem;width:75.4rem;height:8.9rem;background:#1428a0;border-radius:1.6rem;transition:top .6s cubic-bezier(.3,.8,.2,1),opacity .4s}
+/* 8-2 "엔지니어의 판단이 중요" 강조: 흰 면이 왼쪽부터 차오르며 글자가 파랗게 바뀐다 */
+.mk{display:inline-block;margin:.5rem 0 0 -1rem;padding:.35rem 1.2rem .45rem 1rem;border-radius:1.1rem;font-size:3.05rem;line-height:1.2;font-weight:700;letter-spacing:-.02em;color:#fff;background:linear-gradient(#fff,#fff) no-repeat 0 0/0 100%;transition:background-size .6s .75s cubic-bezier(.3,.8,.2,1),color .3s .95s}.v .mk{color:#1428a0;background-size:100% 100%}
+.pill{display:inline-block;width:8.4rem;margin-right:3rem;padding:.3rem 0 .4rem;border-radius:3rem;background:#1428a0;font-size:2.1rem;text-align:center;vertical-align:.15rem}
+/* 9 NCS와 질문 */
+.jb{padding:2.2rem 2.4rem}.jb small{display:block;font-size:1.75rem;color:var(--key);font-weight:700}.jb b{display:block;font-size:2.9rem;margin:.3rem 0 .7rem}
+.qs{display:flex;align-items:center;justify-content:center;font-size:2.7rem;font-weight:700}.im img{width:100%;height:100%;object-fit:contain}.im.yield img{object-fit:cover;border-radius:1.4rem}
+/* 10~13 데이터 */
+.job{right:6.4rem;top:8.7rem;display:flex;gap:.8rem}.job span{font-size:1.6rem;font-weight:600;color:var(--mute);background:var(--card);border-radius:2rem;padding:.35rem 1.5rem}.job .on{color:#fff;background:#1428a0}
+.st{font-size:2rem;color:var(--sub);line-height:1.45}.st b{display:block;font-size:3.6rem;line-height:1.25;color:var(--ink)}
+.lgd{display:flex;justify-content:space-between;font-size:2.25rem;font-weight:700;white-space:nowrap;letter-spacing:-.02em}.lgd i{display:inline-block;width:1.9rem;height:1.9rem;border-radius:.5rem;margin-right:.8rem;vertical-align:-.2rem}
+.eq{text-align:center}.eq b{display:block;font-size:4.6rem;line-height:1.2;white-space:nowrap}.eq span{font-size:1.9rem;color:var(--sub)}.op{font-size:4.2rem;font-weight:700;color:var(--mute)}
+.ax{font-size:1.6rem;color:var(--mute);white-space:nowrap}.tk{font-size:1.45rem;color:var(--mute);width:5rem;text-align:right}.note{font-size:1.85rem;font-weight:600;white-space:nowrap}
+.rev{inset:0;opacity:1!important;transform:none!important;clip-path:inset(0 100% 0 0);transition:clip-path 4.4s .5s linear,opacity .4s!important}.rev.v{clip-path:inset(0 0 0 0)}.rev.x{opacity:0!important}.now .rev{transition:none!important}
+.tag{font-size:1.75rem;font-weight:600;white-space:nowrap}.win{border:2px dashed var(--warn);background:#c83c0812;border-radius:.8rem}
+.chain{height:8.4rem;display:flex;flex-direction:column;justify-content:center;text-align:center}.chain small{font-size:1.6rem;color:var(--mute);font-weight:600}.chain b{font-size:2.35rem;line-height:1.3}
+/* 14, 15 */
+.lt{font-size:5rem;font-weight:700;color:var(--key);line-height:1}
+/* 아래 단추 줄 (전체 화면에서는 숨는다) */
+#nav{position:fixed;left:0;right:0;bottom:0;height:52px;display:flex;align-items:center;justify-content:center;gap:4px;background:#000;z-index:9}#nav button{font:600 13px Pretendard,"Malgun Gothic",sans-serif;color:#fff;background:#24262c;border:0;border-radius:16px;height:32px;min-width:32px;padding:0 12px;cursor:pointer;white-space:nowrap}#nav .g{min-width:28px;padding:0 5px}@media(max-width:1000px){#nav{gap:3px}#nav button{padding:0 6px;min-width:26px}#info{display:none}}#nav button.on{background:#1428a0}#info{width:240px;color:#b9bcc6;margin-left:8px;font-size:13px;font-variant-numeric:tabular-nums}
+body.fs #nav{display:none}body.idle{cursor:none}

@@ -1,0 +1,7 @@
+# BOSCH 분석 (SemINU_01.BOSCH)
+numpy
+pandas
+scipy
+h5py
+matplotlib
+openpyxl
