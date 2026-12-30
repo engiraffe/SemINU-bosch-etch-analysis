@@ -24,6 +24,7 @@
 | 보고 싶은 것                  | 파일                                                                                                                                                                                          |
 | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 발표 자료                     | [최종본 V1.1.9 HTML](SemINU_Presentation/최종본/SEMINU_최종본_V1.1.9_공개본.html) (`→`로 넘기고 `Q`로 질의응답을 연다), [PPT](SemINU_Presentation/최종본/SEMINU_최종본_V1.1.9_공개본.pptx) |
+| 직무 비교까지 더한 보완본     | [보완본 V1.0.0 HTML](SemINU_Presentation/보완본/SEMINU_보완본_V1.0.0_공개본.html), [PPT](SemINU_Presentation/보완본/SEMINU_보완본_V1.0.0_공개본.pptx), [설명과 출처](SemINU_Presentation/보완본/README.md). 본선 뒤에 만든 판입니다 |
 | 분석 결과와 코드              | [SemINU_01.BOSCH](SemINU_01.BOSCH/README.md)                                                                                                                                                   |
 | 식각과 원인을 쉽게 푼 문서    | [21장은 왜 얕아졌나](SemINU_DOCS/1.가이드_BOSCH/ch.1.5.0_CASE01_BOSCH_Process_Physics_Guide.html)                                                                                              |
 | 직접 조작하는 계측 시뮬레이터 | [BOSCH_METROLOGY_SIMULATOR](SemINU_01.BOSCH/4.result/BOSCH_METROLOGY_SIMULATOR.html)                                                                                                           |
@@ -39,7 +40,7 @@
 | --------------------------------------------------- | ------------------------------------- |
 | [SemINU_01.BOSCH](SemINU_01.BOSCH/README.md)         | 원본 데이터, 탐색 분석, 본 분석, 결과 |
 | [SemINU_DOCS](SemINU_DOCS/README.md)                 | 데이터와 공정을 설명한 문서           |
-| [SemINU_Presentation](SemINU_Presentation/README.md) | 최종본과 만드는 코드, 버전별 이전 판  |
+| [SemINU_Presentation](SemINU_Presentation/README.md) | 최종본, 보완본, 만드는 코드, 이전 판  |
 | [LICENSES](LICENSES)                                 | 글꼴과 라이브러리의 사용 조건         |
 
 ## 데이터 출처 및 라이선스

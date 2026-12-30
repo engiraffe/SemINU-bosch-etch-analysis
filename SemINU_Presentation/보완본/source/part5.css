@@ -1,0 +1,26 @@
+/* 질의응답에서 쓰는 모양. 나머지는 style.css */
+.src{font-size:1.75rem;top:66.4rem}.no{font-size:1.6rem}h1.long{font-size:4rem;line-height:1.66}
+.ans{display:flex;align-items:center;gap:2.2rem;padding:0 2.8rem;white-space:nowrap;font-size:2.95rem;font-weight:700;letter-spacing:-.02em}.ans b{width:5rem;height:5rem;border-radius:50%;background:#fff;color:#1428a0;display:flex;align-items:center;justify-content:center;font-size:2.6rem}
+.qc{padding:1.4rem 2.8rem;white-space:nowrap}.qc b{display:block;font-size:2.8rem;line-height:1.35;color:var(--ink)}.qc b i{font-style:normal;color:var(--key);margin-left:.6rem}.qc b em{display:inline-block;margin-left:1rem;padding:.2rem 1.3rem .35rem;border-radius:2rem;background:#1428a0;color:#fff;font-style:normal;font-size:2.1rem;vertical-align:.25rem}
+.qc p{margin-top:.4rem;font-size:2.4rem;line-height:1.45;color:var(--sub);letter-spacing:-.02em}.qc u{text-decoration:none;font-weight:700;color:var(--key)}.qc small{display:block;margin-top:.6rem;font-size:2.15rem;font-weight:600;color:var(--mute)}.qc .wn,.wn{color:var(--warn)}.qc.wr b{color:var(--warn)}.qc.bd{border-color:#1428a0}.qc.sm{padding-top:.9rem}.qc.sm p{margin-top:.1rem;line-height:1.38}
+.qc p.li{line-height:1.7}
+.et{display:flex;align-items:center;justify-content:center;font-size:2.3rem;font-weight:700;border-radius:1.2rem;white-space:nowrap}
+.nb{display:flex;align-items:center;justify-content:center;font-size:2.5rem;font-weight:700;border-radius:1.6rem;white-space:nowrap}
+.mo{left:6.4rem;font-size:2.4rem;font-weight:600;white-space:nowrap;letter-spacing:-.02em}.mo b{margin-right:1.4rem;font-size:2.15rem;color:var(--mute)}.mo .c{font-weight:700}
+.qt{font-size:2rem;font-weight:600;color:var(--ink);white-space:nowrap}.qt.n{font-weight:400;color:var(--sub)}
+.qh{font-size:2.3rem;font-weight:700;white-space:nowrap}.qv{font-size:2.4rem;color:var(--sub);white-space:nowrap}.qv.n{font-weight:700;color:var(--ink)}
+.qv.inv{color:#fff}.qv.co,.co{color:var(--warn)}.rt{text-align:right}.qs{font-size:2.15rem;font-weight:600;line-height:1.4;color:var(--mute);white-space:nowrap}
+.sg{background:#dfe4f8;color:#1428a0}.b1{background:#1428a0;border-radius:.6rem}.b2{background:#a9b4e6;border-radius:.6rem}.b3{background:#c83c08;border-radius:.6rem}
+.bn{display:flex;align-items:center;justify-content:center;font-size:2.5rem;white-space:pre;letter-spacing:-.02em}
+/* 16~22: 웨이퍼 그림, 분석 순서의 칸, 다음 단계로 가는 단추 */
+.mp img{display:block;width:100%;height:100%}.mp.ft img{object-fit:contain}
+.sq{padding:2.8rem 1rem;text-align:center;white-space:nowrap;cursor:pointer}.sq b{display:block;font-size:3rem;line-height:1.3}.sq p{margin-top:.8rem;font-size:2.4rem;line-height:1.4;color:var(--sub);letter-spacing:-.02em}.sq em{display:block;margin-top:1.4rem;font-style:normal;font-weight:700;font-size:3.8rem;line-height:1.3;color:var(--key);letter-spacing:-.02em}.sq small{display:block;margin-top:.2rem;font-size:2.05rem;font-weight:600;color:var(--mute);letter-spacing:-.02em}
+.nx{display:flex;align-items:center;justify-content:center;border-radius:2rem;background:#e4e8f8;color:#1428a0;font-size:2.1rem;font-weight:700;white-space:nowrap;cursor:pointer}
+.bx{display:flex;flex-direction:column;justify-content:center;padding:0 2rem;border-radius:1.6rem;white-space:nowrap}.bx:not(.ho){background:#fff}.bx b{font-size:2.6rem;line-height:1.35}.bx span{font-size:2.1rem;line-height:1.4;color:var(--sub)}.bx.big8{align-items:center;text-align:center}.bx.big8 b{font-size:4.4rem}
+.pk{line-height:1.4}.pk b{font-size:2.6rem}
+.qz{font-size:2.15rem;font-weight:600;line-height:1.4;color:var(--mute);white-space:nowrap}
+/* 8대 공정의 칸, 크기 이름표, 점화 순서의 칸 */
+.bx.p8{align-items:center;text-align:center;padding:0 .8rem}.bx.p8.pn{background:#f4f6fc}.bx.p8 b{font-size:2.9rem}.bx.p8 span{font-size:2.05rem;letter-spacing:-.03em}.bx.p8.ho span{color:#fff}
+.sz b{display:block}.b2.lt{background:#dfe4f8}.st.g{background:#e3e5ec;color:#5b6272}.st.o{background:#c83c08;color:#fff}.st.b{background:#1428a0;color:#fff}.st.p{background:#dfe4f8;color:#1428a0}.qv.l2{line-height:1.45}
+/* 다른 변수: 작은 그래프의 글자 */
+.qx{font-size:1.95rem;color:var(--sub);white-space:nowrap;letter-spacing:-.02em}.qx b{color:var(--ink)}.qx.hd b{font-size:2.3rem;margin-right:.9rem}.qx.big{font-size:2.1rem;line-height:1.3}.qx.big b{font-size:2.8rem;color:var(--key)}

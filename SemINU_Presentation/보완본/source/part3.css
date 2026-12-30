@@ -1,0 +1,56 @@
+/* 데이터 파트에서 쓰는 모양. 나머지는 style.css */
+.end{font-size:2.75rem}
+/* 원인이라면 → 실제로는 → 그래서 */
+.wy{padding:1.1rem 2.2rem 0}.wy small{display:block;font-size:2.1rem;font-weight:700;color:var(--key);line-height:1.35}.wy b{display:block;font-size:2.4rem;line-height:1.32;white-space:nowrap;letter-spacing:-.02em}
+/* 12 문제 정의, 식각 조건, 사이클, 공식 */
+.rc{display:flex;align-items:center;justify-content:center;gap:1.8rem;padding:0 2.4rem;font-size:2.3rem;font-weight:700;white-space:nowrap}.rc span{font-size:2rem;font-weight:600;background:#fff;border-radius:3rem;padding:.35rem 1.7rem .45rem}.rc span:before{content:"";display:inline-block;width:1.5rem;height:.8rem;border:solid var(--key);border-width:0 0 .3rem .3rem;rotate:-45deg;margin-right:.9rem;vertical-align:.5rem}
+.pt{font-size:2.6rem;font-weight:700;white-space:nowrap}.pt b{color:var(--key)}.pt.co b{color:var(--warn)}.pt small{font-size:1.6rem;font-weight:400;color:var(--mute);margin-left:1rem}
+.vl{font-size:2.5rem;line-height:1.28;letter-spacing:-.02em;font-weight:700;text-align:center;white-space:nowrap}
+.cap{font-size:2.5rem;font-weight:700;color:#fff;white-space:nowrap;text-shadow:0 0 .8rem #000,0 0 .3rem #000}.cap.rf{font-size:5.2rem;line-height:1.1;letter-spacing:-.02em}.cap.rf small{display:block;font-size:2.5rem;letter-spacing:0}
+.vd{font-size:2.5rem;font-weight:700;text-align:center;border-radius:3rem;padding:.6rem 0 .75rem;color:#fff}.vd.no2{background:var(--warn)}.vd.ok{background:#fff;color:#1428a0}
+.rl{padding:1.2rem 2.4rem}.rl small{display:block;font-size:2.2rem;font-weight:600;color:var(--mute)}.rl b{display:block;font-size:2.9rem;line-height:1.36;white-space:nowrap}.rl span{font-size:2.4rem;line-height:1.4;color:var(--sub);letter-spacing:-.02em}.rl b span{font-size:inherit;letter-spacing:inherit}.rl b .co{color:var(--warn)}
+.st small{display:block;font-size:2.2rem;font-weight:700;color:var(--ink)}.st b{font-size:4.4rem;line-height:1.2}.st{font-size:2.3rem;line-height:1.32;letter-spacing:-.02em}
+/* 13 변수 비교 */
+.vn{white-space:nowrap}.vn b{font-size:2.4rem;margin-right:.9rem}.vn span{font-size:2.05rem;letter-spacing:-.02em;color:var(--sub)}.vr{font-size:2.15rem;letter-spacing:-.02em;font-weight:600;white-space:nowrap}.vr b{font-size:2.5rem}
+.rv{clip-path:inset(0 100% 0 0);opacity:1!important;transform:none!important;transition:clip-path 1.6s var(--d,0s) linear!important}.rv.v{clip-path:inset(0 0 0 0)}.now .rv{transition:none!important}
+.vt{padding:1.1rem 2.4rem 0}.vt span{display:block;font-size:2.3rem;color:var(--sub);letter-spacing:-.02em;white-space:nowrap}.vt b{display:block;font-size:3.2rem;line-height:1.35;white-space:nowrap}
+.gb{font-size:2.6rem;font-weight:700;white-space:nowrap}.gt{font-size:2.2rem;font-weight:700;white-space:nowrap;text-align:center}
+.gd{padding:1.3rem 2.2rem}.gd em{display:block;font-style:normal;font-size:3.6rem;font-weight:700;line-height:1.25;color:var(--key);white-space:nowrap}.gd.co2 em{color:var(--warn)}.gd b{display:block;font-size:2.55rem;line-height:1.35;white-space:nowrap}.gd span{font-size:2.2rem;line-height:1.36;color:var(--sub);letter-spacing:-.02em}
+.pl{color:#fff;font-size:3.4rem;font-weight:700;line-height:1;border-radius:1.2rem;padding:.75rem 1.5rem .85rem;white-space:nowrap;background:#1428a0}.pl.w2{background:var(--warn)}
+/* 14 점화 */
+.cs b{display:block;font-size:2.4rem;line-height:1.3;white-space:nowrap}.cs span{font-size:2.2rem;color:var(--mute)}
+.gp{white-space:nowrap}.gp b{display:block;font-size:3.1rem;line-height:1.3}.gp span{font-size:2.3rem;color:var(--sub);line-height:1.4;letter-spacing:-.03em}
+.sl b{display:block;font-size:2.8rem;line-height:1.35;white-space:nowrap}.sl span{font-size:2.15rem;letter-spacing:-.03em;color:var(--sub);white-space:nowrap}
+.rs b{display:block;font-size:5rem;line-height:1.15;white-space:nowrap}.rs span{font-size:2.3rem;font-weight:600;color:var(--sub);white-space:nowrap}
+.root{display:flex;align-items:center;justify-content:center;font-size:3rem;font-weight:700;white-space:nowrap}
+.tr b{display:block;font-size:4rem;line-height:1.25}.tr span{font-size:2.15rem;font-weight:600;color:var(--sub);white-space:nowrap}
+.vs{width:7.2rem;height:7.2rem;border-radius:50%;background:#000;color:#fff;font-size:2.8rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+/* 15 결론 */
+.tab{display:flex;align-items:center;justify-content:center;gap:1.4rem;font-size:2.3rem;font-weight:700;border-radius:1.4rem;background:var(--card);color:var(--mute);transition:background-color .4s,color .4s,opacity .5s var(--d,0s),transform .7s var(--d,0s)}.tab.on{background:#1428a0;color:#fff}.tab em{font-style:normal;font-size:1.9rem;border-radius:3rem;padding:.2rem 1.4rem .3rem;background:#fff;color:#1428a0}.tab em.n{background:var(--warn);color:#fff}
+.grow{transform:scaleY(0)!important;transform-origin:bottom;opacity:1!important;transition:transform .7s var(--d,0s) cubic-bezier(.3,.8,.2,1)}.grow.v{transform:none!important}.grow.x{opacity:0!important}
+.stp{padding:.8rem 2.2rem}.stp small{display:block;font-size:2.3rem;font-weight:700;color:var(--key)}.stp em{display:block;font-style:normal;font-size:4.2rem;font-weight:700;line-height:1.2;white-space:nowrap}.stp span{font-size:2.4rem;font-weight:600;line-height:1.4;color:var(--sub);letter-spacing:-.02em;white-space:nowrap}
+.key1{left:6.4rem;width:115.2rem;top:35rem;height:12.4rem;background:#1428a0;color:#fff;border-radius:2.4rem;overflow:hidden}
+.key1 small,.key1 b{position:absolute;white-space:nowrap;font-weight:700}.key1 small{left:4.4rem;width:38rem;top:4.1rem;font-size:3rem;color:#cdd4f7}.key1 b{left:40rem;width:70rem;text-align:center;top:1.9rem;font-size:6.6rem;line-height:1.3;letter-spacing:-.03em}
+.ck{font-size:2.6rem;font-weight:600;white-space:nowrap;letter-spacing:-.02em}.ck b{color:var(--key);margin-right:1.4rem}.ck u{text-decoration:none;font-weight:700;color:var(--key)}
+.key1:after{content:"";position:absolute;top:0;bottom:0;width:24rem;left:-30rem;background:linear-gradient(100deg,transparent,#ffffff2e,transparent);animation:sh 4.2s 1.6s ease-in-out infinite}@keyframes sh{0%{left:-30rem}45%,100%{left:125rem}}
+.vt b{font-size:3rem;letter-spacing:-.03em}
+/* V5.3.2에서 더한 것: 그래프 축, 10-4와 13-3의 카드, 12-1의 노란 구간 */
+.xt{font-size:2rem;color:var(--sub);white-space:nowrap}.xt b{color:var(--ink);margin-right:.8rem}.xl{font-size:2rem;font-weight:700;white-space:nowrap}
+.vl small{display:block;font-size:2.15rem;font-weight:400;color:var(--sub);line-height:1.3}
+.vr.s{font-size:2rem}.vr.s b{font-size:2.2rem}.gb.n{font-size:2.5rem}
+.bs{padding:2.2rem}.bs small{display:block;font-size:2.3rem;font-weight:700;color:var(--key)}.bs small.co{color:var(--warn)}.bs b{display:block;font-size:2.65rem;line-height:1.36;white-space:nowrap;letter-spacing:-.02em;margin:.3rem 0}.bs span{font-size:1.95rem;color:var(--sub);line-height:1.4}
+.pt.lt{font-size:2.5rem}.gt.lr{font-size:2.35rem;line-height:1.4;text-align:left}
+.gt.sm{font-size:1.8rem;text-align:center}
+.xt.ln{font-size:2.3rem;letter-spacing:-.02em}.xt.ln b.co{color:var(--warn);margin:0}
+.vd.ok2{background:#1428a0}
+.win.y{background:#ffd400;border-color:#8a6a00;opacity:0}.win.y.v{opacity:.55}
+.gp u{display:block;width:max-content;text-decoration:none;font-size:2.05rem;font-weight:700;color:#fff;background:var(--warn);border-radius:3rem;padding:.2rem 1.3rem .35rem;margin-top:.7rem}
+.im1 small{display:block;font-size:2.2rem;font-weight:700;color:var(--key)}.im1 b{font-size:2.7rem;white-space:nowrap;letter-spacing:-.02em}.im2{font-size:2.4rem;line-height:1.42;letter-spacing:-.03em;white-space:nowrap;font-weight:600;color:var(--sub)}
+/* V6.1.0: 8쪽에서 얻은 현직자 힌트를 다시 보여 주는 이름표 */
+.hnt{font-size:2rem;font-weight:600;color:var(--key);white-space:nowrap;border:1.5px solid var(--key);border-radius:3rem;padding:.25rem 1.5rem .35rem .35rem}.hnt b{background:#1428a0;color:#fff;border-radius:3rem;padding:.25rem 1.2rem .35rem;margin-right:1rem}
+/* 최종본: 발표장에서 읽히는 크기 */
+.th{font-size:2.2rem}.lgd{font-size:2.4rem}.note{font-size:2.15rem}.eq span{font-size:2.3rem}.eq b{font-size:4.4rem;line-height:1.24}
+/* 13 가스레인지 비유, 깊이 = 속도 × 시간 */
+.sv{font-size:2.5rem;font-weight:600;line-height:1.42;white-space:nowrap;letter-spacing:-.02em}.sv.big{font-size:3.1rem}.sv i{font-style:normal;color:var(--sub);margin-left:.8rem;font-size:2.7rem}
+.fq{display:flex;align-items:center;justify-content:center;gap:1.6rem;white-space:nowrap}.fq b{font-size:3.3rem}.fq u{text-decoration:none;font-size:2.7rem;font-weight:700;color:var(--key)}
+.vq{display:flex;align-items:center;justify-content:center;white-space:nowrap}.vq b{font-size:2.9rem;letter-spacing:-.02em}

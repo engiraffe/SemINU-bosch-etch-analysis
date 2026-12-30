@@ -1,0 +1,15 @@
+/* 화면 틀. 본문은 모두 1280×720 좌표로 그린 뒤 여기서 한꺼번에 키운다
+   배율과 위치는 build.py의 ZOOM에서 고친다. PPT도 같은 값을 쓴다 */
+#scenes,#dots,#fly{transform:translate(var(--zx),var(--zy)) scale(var(--zk));transform-origin:0 0}
+/* 맨 위 줄: 로고는 본문 왼쪽 끝에 맞추고, 파트 이름은 본문 오른쪽 끝에 맞춘다. 네 가장자리의 여백을 넓혔다 */
+.logo{left:4.96rem;top:2.1rem;font-size:2.2rem;pointer-events:auto}.part{right:4.96rem;top:2.45rem;font-size:1.8rem}
+/* 제목 위 줄: 질문, 현직자 힌트, 확인 → 원인 → 개선 */
+.k{font-size:2.3rem;top:8.6rem;letter-spacing:-.01em}
+.job{top:8.45rem}.job span{font-size:2rem;padding:.25rem 1.5rem .4rem}
+.hnt{font-size:2rem;margin-top:-.2rem}
+/* 발표장 화면에서 흐려 보이지 않게 보조 글자를 더 진하게 한다. 색 바탕 위의 글자(.ho, .inv)는 그대로다 */
+section:not(.t-blue,.t-black){--sub:#2a2e39;--mute:#474c5a}.no{font-size:1.8rem!important}
+/* 표지에서는 팀 이름이 왼쪽 흰 칸 위에 있어 어두운 색으로 쓴다 */
+#stage[data-tone=blue] .logo{color:#000}#stage[data-tone=blue] .logo b{color:#1428a0}
+/* 2~21쪽과 팀 역할 쪽의 역량 이름표. 여러 파트가 함께 쓴다 */
+.cp6{display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:1.8rem;font-weight:700;letter-spacing:-.03em;color:var(--ink);background:#dfe4f6;border-radius:3rem}.cp6 b{color:var(--key);margin-right:.8rem}

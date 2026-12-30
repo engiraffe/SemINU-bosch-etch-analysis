@@ -1,0 +1,12 @@
+/* 보완 파트의 표. 발표보다 읽는 자료에 가깝게 촘촘하지만 글자는 18px(PPT 13.5pt) 이상으로 둔다 */
+.src{font-size:1.75rem;top:66.4rem}.src.s2{font-size:1.65rem;top:64.7rem;line-height:1.38;letter-spacing:-.025em}
+.c6{display:flex;align-items:center;white-space:nowrap;font-size:1.85rem;line-height:1.34;letter-spacing:-.03em;color:var(--ink)}
+.h6{font-weight:700;color:var(--key);font-size:1.95rem}.k6{font-weight:700;color:var(--key)}.n6b{font-weight:700}.m6{font-size:1.85rem}.b6{font-weight:700}
+.f6 small{display:block;font-size:1.8rem;font-weight:600;color:var(--sub)}.f6 b{font-size:2.3rem;color:var(--key);line-height:1.25}
+.w6b{font-weight:700;color:#fff}.p6{font-size:2.1rem}.p6 b{background:#fff;color:#1428a0;border-radius:.8rem;padding:.1rem .9rem .2rem;margin-right:1.2rem}
+.ch6{justify-content:center;text-align:center;font-weight:700;font-size:1.65rem;letter-spacing:-.05em;line-height:1.3}
+.ct6{justify-content:center;font-weight:700;font-size:2.2rem;color:var(--key)}.lo6{color:var(--mute);font-weight:600}
+.u6 b{display:block;font-size:2.1rem}.u6 small{font-size:1.65rem;color:var(--mute)}
+.tk6{display:inline-block;background:#1428a0;color:#fff;border-radius:.7rem;font-size:1.6rem;line-height:1.3;padding:.05rem .55rem .15rem;letter-spacing:0;margin-right:.9rem}.tkc .tk6{margin-right:.1rem;padding:.05rem .3rem .15rem}
+.go6{display:flex;align-items:center;justify-content:center;font-size:2.3rem;font-weight:700;letter-spacing:-.025em;color:#fff;white-space:pre;border-radius:1.4rem}.go6 u{text-decoration:none;background:#fff;color:#1428a0;border-radius:.8rem;padding:.05rem .9rem .2rem}.go6 span{font-size:1.75rem;font-weight:600;color:#cdd4f7;margin-left:1.6rem}
+.st6{display:flex;align-items:center;justify-content:center;border-radius:3rem;font-size:1.9rem;font-weight:700;white-space:nowrap}.ok6{background:#1428a0;color:#fff}.mid6{background:#cfd6f0;color:#1428a0}.no6{background:#fff;color:#3b3f4a;box-shadow:inset 0 0 0 1.5px #8b90a0}

@@ -15,6 +15,10 @@
 | Pretendard 1.3.9 (글자 일부만 담음) | 발표 HTML과 PPT | [SIL OFL 1.1](LICENSES/Pretendard-OFL.txt) |
 | three.js | 시네마틱 V4~V8과 중간평가본 V1~V3의 3D 장면 | [MIT](LICENSES/three.js-MIT.txt) |
 
+## 채용공고와 직무소개
+
+[보완본](SemINU_Presentation/보완본/README.md)의 직무 비교는 각 회사의 직무소개와 채용공고에서 업무와 역량을 줄여 적거나 짧은 문장을 옮긴 것이다. 원문의 권리는 각 회사에 있다. 옮긴 문장과 출처 주소는 [jobs.json](SemINU_Presentation/보완본/source/jobs.json)에 있다.
+
 ## 공개본에서 뺀 그림
 
 실제 발표에는 아래 그림이 있었다. 다시 배포할 수 있는지 확인하지 못해 이 저장소에서는 뺐다. 그 자리에는 출처를 적은 표시나 직접 그린 개념도가 있다.
